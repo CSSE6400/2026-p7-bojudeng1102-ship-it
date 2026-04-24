@@ -1,13 +1,36 @@
-[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=23687581)
 # CSSE6400 Week 7 Practical
 
-Using Celery with Redis and SQS, and deploying container images using these to AWS ECR.
+This project implements asynchronous task processing for TaskOverflow using Celery.
 
-Please see the [instructions](https://csse6400.uqcloud.net/practicals/week07) for more details.
+## Features
 
-Update this README file with appropriate information about your project,
-including how to run it.
+- Redis-based worker queue for local development
+- SQS-based broker support
+- Asynchronous iCal calendar generation for todo items
+- Task status and result retrieval endpoints
 
-There are [resources](https://www.makeareadme.com) available to help you write a good README file.
+## API Endpoints
 
+### Create calendar generation task
+`POST /api/v1/todos/ical`
 
+Creates an asynchronous task to generate an iCal calendar from todo items.
+
+### Check task status
+`GET /api/v1/todos/ical/<task_id>/status`
+
+Returns the current status of the calendar generation task.
+
+### Get task result
+`GET /api/v1/todos/ical/<task_id>/result`
+
+Returns the generated iCal calendar content if the task has completed.
+
+## Local Development
+
+### Install dependencies
+This project uses Poetry.
+
+### Run with Docker Compose
+```bash
+docker compose up --build
